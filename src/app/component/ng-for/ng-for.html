@@ -1,0 +1,25 @@
+<div class="container mt-5">
+
+    <h2 class="mb-3">NgFor</h2>
+
+    <table  cellpadding="10" class="border">
+        <thead class="border header">
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Favorite Sport</th>
+            <th>Favorite Color</th>
+          </tr>
+        </thead>
+      
+        <tbody >
+          <tr *ngFor="let std of students ">
+            <td>{{std.name}}</td>
+            <td>{{std.age}}</td>
+            <td>{{std.favSport}}</td>
+            <td>{{std.favColor}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+</div>

@@ -1,0 +1,49 @@
+<div class="container mt-5">
+
+ 
+
+  
+        <h2 class="mb-3">NgIf</h2>
+    
+      <div class="row mb-5">
+      <div class="col-6"> 
+         <div class="col-3 text-center d-flex justify-content-between">
+        <button class="btn btn-outline-danger" (click)="hideDiv()">Hide</button>
+        <button  class="btn btn-outline-success" (click)="showdiv()">Show</button>
+        </div>
+             <div class="bg-info p-3 mt-5" style="width: 200px;" *ngIf ="divVisible"
+        > box
+     </div>
+      </div>
+
+
+
+      <div class="col-6">  
+        <div class=" mt-5 p-3 d-flex flex-column gap-3" >
+        <input type="text" style="width: 200px" [(ngModel)]="variable1">
+        <input type="text" style="width: 200px" [(ngModel)]="variable2">
+      </div>
+
+        <p>{{variable1 == variable2}}</p>
+
+      
+        <div class="bg-danger p-3" style="width: 200px;" *ngIf ="variable1 == variable2"
+        > box
+       </div>
+       
+     
+    
+
+    
+    
+
+        </div>
+
+      </div>
+  
+
+   
+   
+
+</div>
+

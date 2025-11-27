@@ -1,0 +1,48 @@
+<div class="container mt-5">
+<div class="section">
+    <div class="row">
+        <div class="col-3 ">
+       @if (isChecked == true) {<div class='bg-secondary box'>
+         
+     </div>}@else{<div class='bg-info mt-5 box' >
+         
+     </div>}
+ 
+         
+        </div>
+        <div class="col-3 offset-1">
+         <label for="checkbox" class="p-3">Checkbox</label>
+        <input type="checkbox" [(ngModel)]="isChecked"/>
+        <p>Select Checkbox to show the box conditionally!!</p>
+    
+    </div>
+
+        
+     </div>
+     
+</div>
+
+    <div class="row mt-5">
+        <h2> ControlFlow_Statement_Using_for</h2>
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Student Name</th>
+                    <th>Student class</th>
+                    <th>Student standard</th>
+                </tr>
+            </thead>
+            <tbody>
+               @for (item of students; track $index) {
+                <tr>
+                    <td>{{$index +1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.class}}</td>
+                    <td>{{item.standard}}</td>
+                </tr>
+               }
+            </tbody>
+        </table>
+    </div>
+</div>

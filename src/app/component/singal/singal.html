@@ -1,0 +1,21 @@
+<div class="container mt-5" >
+    <h2>Singal Binding</h2>
+    <div class="row" >
+   <div class="col-md-6">
+    <div>
+          <h4>Employee Name is <span style="color: brown;" class="mt-5">{{employeeName()}}</span></h4>
+    </div>
+    <input type="text" [(ngModel)]="employeeName">
+   </div>
+    
+     
+
+      <div class="col-md-6">
+        <button class="mt-4 btn btn-outline-success" (click)="onClick()">counter</button>
+
+        <h5 class="mt-3">{{count()}}</h5>
+      </div>
+
+    </div>
+  
+</div>
