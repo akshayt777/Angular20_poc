@@ -15,8 +15,18 @@ export class Singal {
   count = signal<number>(0);
 
 
+
+
+
+
   onClick(){
-    this.count.set((this.count()+1));
+    const savedCount =this.count.set((this.count()+1));
+  
+    
+  }
+
+  onReset(){
+    this.count.set(0);
   }
 
 }

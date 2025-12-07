@@ -1,3 +1,13 @@
 .bgColor{
     background-color:#f7b0bf;
 }
+
+
+/* Hide the navbar on the login page */
+ .hide-navbar nav {
+  display: none !important;
+}
+
+.hidden {
+  display: none;
+}

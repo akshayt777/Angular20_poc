@@ -1,0 +1,77 @@
+<!-- investor-login.component.html -->
+<div class="login-container">
+  <div class="card">
+    <h2>User Login</h2>
+
+    <!-- LOGIN FORM -->
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)" *ngIf="!showSignup" novalidate>
+      <div class="form-group">
+        <label>Username</label>
+        <input name="username" [(ngModel)]="username" required minlength="3" #u="ngModel" />
+        <div class="error" *ngIf="u.invalid && u.touched">
+          Username is required (min 3 chars).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" [(ngModel)]="password" required minlength="4" #p="ngModel" />
+        <div class="error" *ngIf="p.invalid && p.touched">
+          Password is required (min 4 chars).
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+      <div class="alt">
+        <span>Don't have an account?</span>
+        <button type="button" class="link-btn" (click)="toggleSignup()">Create account</button>
+      </div>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form #signupForm="ngForm" (ngSubmit)="register(signupForm)" *ngIf="showSignup" novalidate>
+      <h3>Create Account</h3>
+
+      <div class="form-group">
+        <label>Username</label>
+        <input name="newUsername" [(ngModel)]="newUsername" required minlength="3" #nu="ngModel" />
+        <div class="error" *ngIf="nu.invalid && nu.touched">
+          Username is required (min 3 chars).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="newPassword" [(ngModel)]="newPassword" required minlength="4" #np="ngModel" />
+        <div class="error" *ngIf="np.invalid && np.touched">
+          Password is required (min 4 chars).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required minlength="4" #cp="ngModel" />
+        <div class="error" *ngIf="cp.invalid && cp.touched">
+          Confirm Password is required.
+        </div>
+        <div class="error" *ngIf="confirmPassword && newPassword !== confirmPassword">
+          Passwords do not match.
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="signupForm.invalid || newPassword !== confirmPassword">Create Account</button>
+
+      <div class="alt">
+        <span>Already have account?</span>
+        <button type="button" class="link-btn" (click)="toggleSignup()">Back to Login</button>
+      </div>
+    </form>
+
+    <!-- message -->
+    <p class="status" [ngClass]="{success: isSuccess, error: !isSuccess}" *ngIf="message">{{ message }}</p>
+
+   
+  </div>
+</div>
+

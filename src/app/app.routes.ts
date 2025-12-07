@@ -8,9 +8,11 @@ import { NgStyle } from './component/ng-style/ng-style';
 import { ControlFlowStatement } from './component/control-flow-statement/control-flow-statement';
 import { Directive } from './component/directive/directive';
 import { Singal } from './component/singal/singal';
+import { LogIn } from './component/log-in/log-in';
+
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'data-binding', pathMatch: 'full' },
+    { path: '', redirectTo: 'logIn', pathMatch: 'full' },
     { path: 'data-binding', component: DataBinding },
     { path: 'Material-Accordian', component: NgMaterailAccordian },
     { path: 'Directive', component: Directive },
@@ -19,6 +21,8 @@ export const routes: Routes = [
     { path: 'ng-style', component: NgStyle },
     { path: 'IF-Else-for', component: ControlFlowStatement },
     { path: 'signal', component: Singal },
+    { path: 'logIn', component: LogIn },
+     { path: '**', redirectTo: 'login' }
     
     
   ];
